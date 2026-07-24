@@ -1,0 +1,6 @@
+@ITInstituteManagementSystem.API_HostAddress = http://localhost:5266
+
+GET {{ITInstituteManagementSystem.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
