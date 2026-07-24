@@ -1,0 +1,52 @@
+﻿using System.Net;
+using System.Net.Mail;
+using ITInstituteManagementSystem.Application.Common.Interfaces;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+
+namespace ITInstituteManagementSystem.Infrastructure.Email;
+
+public class EmailService : IEmailService
+{
+    private readonly IConfiguration _configuration;
+    private readonly ILogger<EmailService> _logger;
+
+    public EmailService(IConfiguration configuration, ILogger<EmailService> logger)
+    {
+        _configuration = configuration;
+        _logger = logger;
+    }
+
+    public async Task SendEmailAsync(string to, string subject, string body)
+    {
+        try
+        {
+            var smtpServer = _configuration["EmailSettings:SmtpServer"] ?? "smtp.gmail.com";
+            var smtpPort = int.Parse(_configuration["EmailSettings:SmtpPort"] ?? "587");
+            var senderEmail = _configuration["EmailSettings:SenderEmail"] ?? "noreply@itinstitute.com";
+            var senderName = _configuration["EmailSettings:SenderName"] ?? "IT Institute";
+            var password = _configuration["EmailSettings:Password"];
+
+            using var client = new SmtpClient(smtpServer, smtpPort);
+            client.EnableSsl = true;
+            client.Credentials = new NetworkCredential(senderEmail, password);
+
+            using var message = new MailMessage
+            {
+                From = new MailAddress(senderEmail, senderName),
+                Subject = subject,
+                Body = body,
+                IsBodyHtml = true
+            };
+            message.To.Add(to);
+
+            await client.SendMailAsync(message);
+            _logger.LogInformation($"Email sent successfully to: {to}");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, $"Failed to send email to: {to}");
+            throw;
+        }
+    }
+}
