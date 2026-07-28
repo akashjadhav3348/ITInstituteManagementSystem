@@ -49,7 +49,7 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, RegisterR
             {
                 FirstName = request.FirstName.Trim(),
                 LastName = request.LastName.Trim(),
-                Email = request.Email.Trim().ToLower(),
+                Email = request.Email, // Already normalized in controller
                 PasswordHash = _passwordHasher.HashPassword(request.Password),
                 Role = request.Role,
                 AcceptTerms = request.AcceptTerms,

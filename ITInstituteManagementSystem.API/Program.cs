@@ -1,16 +1,9 @@
 using System.Text;
 using System.Text.Json;
-using FluentValidation; // IMPORTANT: Add this for AddValidatorsFromAssembly
 using ITInstituteManagementSystem.Application;
-using ITInstituteManagementSystem.Application.Common.Interfaces;
-using ITInstituteManagementSystem.Application.Features.Authentication.Commands;
-using ITInstituteManagementSystem.Infrastructure.Email;
-using ITInstituteManagementSystem.Infrastructure.Security;
+using ITInstituteManagementSystem.Infrastructure;
 using ITInstituteManagementSystem.Persistence;
-using ITInstituteManagementSystem.Persistence.Context;
-using ITInstituteManagementSystem.Persistence.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
@@ -33,7 +26,12 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "IT Institute Management System API",
         Version = "v1",
-        Description = "API for managing IT Institute operations"
+        Description = "API for managing IT Institute operations",
+        Contact = new OpenApiContact
+        {
+            Name = "IT Institute Support",
+            Email = "support@itinstitute.com"
+        }
     });
 
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -43,7 +41,7 @@ builder.Services.AddSwaggerGen(c =>
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Enter 'Bearer' followed by your JWT token"
+        Description = "Enter 'Bearer' followed by your JWT token. Example: Bearer your_token_here"
     });
 
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
@@ -62,15 +60,39 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// Add CORS
+// ============================================
+// UPDATED CORS CONFIGURATION - FIX FOR SWAGGER
+// ============================================
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAngularApp", policy =>
+    // For development - allows all origins (useful for Swagger testing)
+    options.AddPolicy("Development", policy =>
     {
-        policy.WithOrigins("http://localhost:4200", "https://localhost:4200")
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+
+    // For production - specific origins
+    options.AddPolicy("Production", policy =>
+    {
+        policy.WithOrigins(
+                "http://localhost:4200",
+                "https://localhost:4200",
+                "http://localhost:3000",
+                "https://localhost:3000"
+              )
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
+    });
+
+    // Default policy (used if no specific policy is specified)
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
     });
 });
 
@@ -92,26 +114,39 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = builder.Configuration["Jwt:Audience"] ?? "ITInstituteUsers",
         IssuerSigningKey = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"] ?? "YourSuperSecretKeyHereAtLeast32CharactersLong!")
-        )
+        ),
+        ClockSkew = TimeSpan.Zero
     };
 });
 
 // Add Authorization
 builder.Services.AddAuthorization();
 
-// Register Application Services
+// ============================================
+// REGISTER ALL SERVICES
+// ============================================
+
+// 1. Application Layer (MediatR, FluentValidation, Behaviors)
 builder.Services.AddApplicationServices();
 
-// Register Infrastructure Services
-builder.Services.AddScoped<IPasswordHasher, PasswordHasher>();
-builder.Services.AddScoped<IEmailService, EmailService>();
+// 2. Infrastructure Layer (Email, JWT, PasswordHasher, etc.)
+builder.Services.AddInfrastructureServices();
 
-// Register Persistence Services
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+// 3. Persistence Layer (DbContext, Repositories, UnitOfWork)
+builder.Services.AddPersistenceServices(builder.Configuration);
 
-builder.Services.AddScoped<IUserRepository, UserRepository>();
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+// Add Health Checks
+builder.Services.AddHealthChecks();
+
+// Add logging
+builder.Services.AddLogging(config =>
+{
+    config.AddConsole();
+    config.AddDebug();
+});
+
+// Add IWebHostEnvironment for controllers
+builder.Services.AddSingleton<IWebHostEnvironment>(builder.Environment);
 
 var app = builder.Build();
 
@@ -122,29 +157,33 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "IT Institute API V1");
-        c.RoutePrefix = "swagger";
+        c.RoutePrefix = "swagger"; // This makes Swagger available at /swagger
+        // OR use c.RoutePrefix = string.Empty; to make it available at root
     });
+
+    app.UseDeveloperExceptionPage();
+}
+else
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
 }
 
 app.UseHttpsRedirection();
-app.UseCors("AllowAngularApp");
-app.UseAuthentication();
-app.UseAuthorization();
-app.MapControllers();
 
-// Root endpoint
-app.MapGet("/", async context =>
+// ============================================
+// CORS USAGE - USE DEVELOPMENT IN DEV
+// ============================================
+if (app.Environment.IsDevelopment())
 {
-    await context.Response.WriteAsync(JsonSerializer.Serialize(new
-    {
-        status = "running",
-        message = "IT Institute Management System API",
-        version = "1.0.0",
-        documentation = "/swagger",
-        timestamp = DateTime.UtcNow
-    }, new JsonSerializerOptions { WriteIndented = true }));
-});
-app.UseDeveloperExceptionPage();
+    app.UseCors("Development");
+}
+else
+{
+    app.UseCors("Production");
+}
+
+// Global exception handling middleware
 app.Use(async (context, next) =>
 {
     try
@@ -155,13 +194,22 @@ app.Use(async (context, next) =>
     {
         context.Response.StatusCode = 500;
         context.Response.ContentType = "application/json";
-        await context.Response.WriteAsync(JsonSerializer.Serialize(new
+        var errorResponse = new
         {
             statusCode = 500,
-            message = ex.Message,
-            stackTrace = ex.StackTrace,
-            innerException = ex.InnerException?.Message
-        }));
+            message = "An error occurred while processing your request",
+            error = app.Environment.IsDevelopment() ? ex.Message : null,
+            stackTrace = app.Environment.IsDevelopment() ? ex.StackTrace : null
+        };
+        await context.Response.WriteAsync(JsonSerializer.Serialize(errorResponse));
     }
 });
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Map endpoints
+app.MapControllers();
+app.MapHealthChecks("/health");
+
 app.Run();

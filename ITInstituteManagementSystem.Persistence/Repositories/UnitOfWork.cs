@@ -2,7 +2,7 @@
 using ITInstituteManagementSystem.Persistence.Context;
 using Microsoft.EntityFrameworkCore.Storage;
 
-namespace ITInstituteManagementSystem.Persistence;
+namespace ITInstituteManagementSystem.Persistence.Repositories;
 
 public class UnitOfWork : IUnitOfWork
 {
@@ -13,7 +13,12 @@ public class UnitOfWork : IUnitOfWork
     public UnitOfWork(ApplicationDbContext context)
     {
         _context = context;
+        Users = new UserRepository(context);
+        RefreshTokens = new RefreshTokenRepository(context);
     }
+
+    public IUserRepository Users { get; private set; }
+    public IRefreshTokenRepository RefreshTokens { get; private set; }
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
@@ -47,12 +52,20 @@ public class UnitOfWork : IUnitOfWork
 
     public void Dispose()
     {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
         if (!_disposed)
         {
-            _transaction?.Dispose();
-            _context.Dispose();
+            if (disposing)
+            {
+                _transaction?.Dispose();
+                _context.Dispose();
+            }
             _disposed = true;
         }
-        GC.SuppressFinalize(this);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
-using ITInstituteManagementSystem.Application.Features.Authentication.Commands;
+using ITInstituteManagementSystem.Application.Common.Behaviors;
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
@@ -9,15 +10,17 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
-        // Register MediatR
+        // Register MediatR with pipeline behaviors
         services.AddMediatR(cfg =>
-            cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
+        {
+            cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
 
-        // Register FluentValidation validators manually
-        services.AddScoped<IValidator<RegisterCommand>, RegisterCommandValidator>();
+            // Add validation behavior to the pipeline
+            cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+        });
 
-        // Or register all validators from assembly
-        // services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+        // Register FluentValidation validators
+        services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
         return services;
     }

@@ -1,5 +1,5 @@
 ﻿using ITInstituteManagementSystem.Application.Common.Interfaces;
-
+using Microsoft.AspNetCore.Identity;
 namespace ITInstituteManagementSystem.Infrastructure.Security;
 
 public class PasswordHasher : IPasswordHasher

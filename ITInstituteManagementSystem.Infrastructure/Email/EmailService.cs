@@ -27,26 +27,57 @@ public class EmailService : IEmailService
             var senderName = _configuration["EmailSettings:SenderName"] ?? "IT Institute";
             var password = _configuration["EmailSettings:Password"];
 
-            using var client = new SmtpClient(smtpServer, smtpPort);
-            client.EnableSsl = true;
-            client.Credentials = new NetworkCredential(senderEmail, password);
+            // Validate configuration
+            if (string.IsNullOrEmpty(password))
+            {
+                _logger.LogError("Email password is not configured. Please set EmailSettings:Password in appsettings.json");
+                throw new InvalidOperationException("Email password is not configured");
+            }
+
+            using var client = new SmtpClient(smtpServer, smtpPort)
+            {
+                EnableSsl = true,
+                Credentials = new NetworkCredential(senderEmail, password),
+                DeliveryMethod = SmtpDeliveryMethod.Network,
+                UseDefaultCredentials = false,
+                Timeout = 30000 // 30 seconds timeout
+            };
 
             using var message = new MailMessage
             {
                 From = new MailAddress(senderEmail, senderName),
                 Subject = subject,
                 Body = body,
-                IsBodyHtml = true
+                IsBodyHtml = true,
+                Priority = MailPriority.Normal
             };
             message.To.Add(to);
 
             await client.SendMailAsync(message);
             _logger.LogInformation($"Email sent successfully to: {to}");
         }
+        catch (SmtpException smtpEx)
+        {
+            _logger.LogError(smtpEx, $"SMTP error while sending email to {to}: {smtpEx.Message}");
+            throw; // Re-throw for upper layers to handle
+        }
         catch (Exception ex)
         {
-            _logger.LogError(ex, $"Failed to send email to: {to}");
-            throw;
+            _logger.LogError(ex, $"Failed to send email to {to}: {ex.Message}");
+            throw; // Re-throw for upper layers to handle
+        }
+    }
+
+    public async Task<bool> SendEmailAsyncWithResult(string to, string subject, string body)
+    {
+        try
+        {
+            await SendEmailAsync(to, subject, body);
+            return true;
+        }
+        catch
+        {
+            return false;
         }
     }
 }
