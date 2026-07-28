@@ -1,0 +1,27 @@
+<!-- src/app/features/student/layout/student-layout/student-layout.component.html -->
+<div class="student-layout">
+  <!-- Sidebar -->
+  <app-sidebar 
+    [collapsed]="isSidebarCollapsed"
+    (toggleSidebar)="toggleSidebar()">
+  </app-sidebar>
+
+  <!-- Main Content -->
+  <div class="main-content" [class.sidebar-collapsed]="isSidebarCollapsed">
+    <!-- Header -->
+    <app-header 
+      [collapsed]="isSidebarCollapsed"
+      (toggleSidebar)="toggleSidebar()">
+    </app-header>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; {{ currentYear }} ITIMS - Student Portal. All rights reserved.</p>
+    </footer>
+  </div>
+</div>

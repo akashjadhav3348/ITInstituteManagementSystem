@@ -1,0 +1,24 @@
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <app-admin-sidebar 
+    [collapsed]="isSidebarCollapsed"
+    (toggleSidebar)="toggleSidebar()">
+  </app-admin-sidebar>
+
+  <!-- Main Content -->
+  <div class="main-content" [class.sidebar-collapsed]="isSidebarCollapsed">
+    <!-- Header -->
+    <app-admin-header 
+      [collapsed]="isSidebarCollapsed"
+      (toggleSidebar)="toggleSidebar()">
+    </app-admin-header>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+
+    <!-- Footer -->
+    <app-admin-footer [year]="currentYear"></app-admin-footer>
+  </div>
+</div>

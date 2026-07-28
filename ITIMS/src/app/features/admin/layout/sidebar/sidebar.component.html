@@ -1,0 +1,73 @@
+<aside class="admin-sidebar" [class.collapsed]="collapsed">
+  <!-- Logo -->
+  <div class="sidebar-header">
+    <div class="logo" routerLink="/admin/dashboard">
+      <div class="logo-icon">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <span class="logo-text" *ngIf="!collapsed">ITIMS</span>
+      <span class="logo-text-short" *ngIf="collapsed">I</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li class="nav-item" *ngFor="let item of menuItems">
+        <!-- Parent Menu -->
+        <a *ngIf="!item.children" 
+           class="nav-link" 
+           [routerLink]="item.route"
+           [class.active]="isActive(item.route)"
+           routerLinkActive="active">
+          <i class="fas {{ item.icon }}"></i>
+          <span class="nav-label" *ngIf="!collapsed">{{ item.label }}</span>
+        </a>
+
+        <!-- Menu with Children -->
+        <div *ngIf="item.children" class="nav-group">
+          <a class="nav-link" 
+             (click)="toggleExpand(item)"
+             [class.active]="isChildActive(item.children)"
+             [class.expanded]="item.expanded">
+            <i class="fas {{ item.icon }}"></i>
+            <span class="nav-label" *ngIf="!collapsed">{{ item.label }}</span>
+            <i class="fas fa-chevron-down arrow" *ngIf="!collapsed"></i>
+          </a>
+          
+          <ul class="sub-nav" *ngIf="!collapsed && item.expanded">
+            <li class="sub-nav-item" *ngFor="let child of item.children">
+              <a class="sub-nav-link" 
+                 [routerLink]="child.route"
+                 [class.active]="isActive(child.route)">
+                <i class="fas {{ child.icon }}"></i>
+                <span class="sub-nav-label">{{ child.label }}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Footer -->
+  <div class="sidebar-footer">
+    <div class="user-info" *ngIf="!collapsed">
+      <div class="user-avatar">
+        {{ user?.firstName?.[0] || user?.email?.[0] || 'U' }}
+      </div>
+      <div class="user-details">
+        <div class="user-name">{{ user?.firstName || 'Admin' }}</div>
+        <div class="user-role">{{ user?.roles?.[0] || 'Admin' }}</div>
+      </div>
+    </div>
+    <div class="sidebar-actions">
+      <button class="toggle-btn" (click)="onToggleSidebar()" title="Toggle Sidebar">
+        <i class="fas" [class.fa-chevron-left]="!collapsed" [class.fa-chevron-right]="collapsed"></i>
+      </button>
+      <button class="logout-btn" (click)="logout()" title="Logout">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </div>
+</aside>

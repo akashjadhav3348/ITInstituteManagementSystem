@@ -1,0 +1,36 @@
+.admin-footer {
+  background: #ffffff;
+  border-top: 1px solid #e8ecf1;
+  padding: 16px 24px;
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #888;
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+
+      a {
+        color: #888;
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+          color: #667eea;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-footer .footer-content {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}

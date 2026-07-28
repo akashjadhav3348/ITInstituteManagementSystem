@@ -1,0 +1,225 @@
+<div class="admin-dashboard">
+  <!-- ==================== PAGE HEADER ==================== -->
+  <div class="page-header">
+    <div>
+      <h2>
+        <i class="fas fa-chart-pie"></i> Dashboard
+      </h2>
+      <p class="text-muted">Welcome back! Here's what's happening with your institute today.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" nz-button>
+        <i class="fas fa-calendar-alt"></i> Last 30 Days
+      </button>
+      <button class="btn-primary" nz-button nzType="primary">
+        <i class="fas fa-download"></i> Export Report
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== STATISTICS CARDS ==================== -->
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-icon" [style.background]="stat.bgColor" [style.color]="stat.color">
+        <i class="fas {{ stat.icon }}"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-title">{{ stat.title }}</div>
+        <div class="stat-growth" [style.color]="stat.color">
+          <i class="fas fa-arrow-up"></i> {{ stat.growth }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK STATS ROW ==================== -->
+  <div class="quick-stats-row">
+    <div class="quick-stat">
+      <span class="quick-stat-label">Total Revenue</span>
+      <span class="quick-stat-value">${{ quickStats.totalRevenue.toLocaleString() }}</span>
+    </div>
+    <div class="quick-stat-divider"></div>
+    <div class="quick-stat">
+      <span class="quick-stat-label">Total Students</span>
+      <span class="quick-stat-value">{{ quickStats.totalStudents }}</span>
+    </div>
+    <div class="quick-stat-divider"></div>
+    <div class="quick-stat">
+      <span class="quick-stat-label">Avg. Attendance</span>
+      <span class="quick-stat-value">{{ quickStats.averageAttendance }}%</span>
+    </div>
+    <div class="quick-stat-divider"></div>
+    <div class="quick-stat">
+      <span class="quick-stat-label">Completion Rate</span>
+      <span class="quick-stat-value">{{ quickStats.completionRate }}%</span>
+    </div>
+  </div>
+
+  <!-- ==================== CHARTS ROW ==================== -->
+  <div class="charts-row">
+    <!-- Enrollment Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h4><i class="fas fa-users" style="color: #667eea;"></i> Enrollment Trends</h4>
+          <span class="chart-subtitle">Monthly student enrollments</span>
+        </div>
+        <span class="chart-period">This Year</span>
+      </div>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="enrollmentChartData"
+          [options]="enrollmentChartOptions"
+          [type]="lineChartType">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Revenue Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h4><i class="fas fa-chart-bar" style="color: #43b581;"></i> Revenue Overview</h4>
+          <span class="chart-subtitle">Monthly revenue in USD</span>
+        </div>
+        <span class="chart-period">This Year</span>
+      </div>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="revenueChartData"
+          [options]="revenueChartOptions"
+          [type]="barChartType">
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MIDDLE ROW ==================== -->
+  <div class="middle-row">
+    <!-- Recent Activities -->
+    <div class="activity-card">
+      <div class="card-header">
+        <h4><i class="fas fa-bolt" style="color: #667eea;"></i> Recent Activities</h4>
+        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item" *ngFor="let activity of recentActivities">
+          <div class="activity-avatar" [style.background]="activity.color">
+            {{ activity.avatar }}
+          </div>
+          <div class="activity-content">
+            <div class="activity-user">{{ activity.user }}</div>
+            <div class="activity-action">{{ activity.action }}</div>
+            <div class="activity-time"><i class="far fa-clock"></i> {{ activity.time }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Events & Quick Actions -->
+    <div class="events-card">
+      <div class="card-header">
+        <h4><i class="fas fa-calendar-check" style="color: #faa61a;"></i> Upcoming Events</h4>
+        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="event-list">
+        <div class="event-item" *ngFor="let event of upcomingEvents">
+          <div class="event-dot" [style.background]="event.typeColor"></div>
+          <div class="event-content">
+            <div class="event-title">{{ event.title }}</div>
+            <div class="event-date"><i class="far fa-calendar"></i> {{ event.date }}</div>
+          </div>
+          <span class="event-type" [style.background]="event.typeColor + '20'" [style.color]="event.typeColor">
+            {{ event.type }}
+          </span>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h5>Quick Actions</h5>
+        <div class="actions-grid">
+          <button class="action-btn" nz-button>
+            <i class="fas fa-user-plus"></i> Add Student
+          </button>
+          <button class="action-btn" nz-button>
+            <i class="fas fa-chalkboard-teacher"></i> Add Teacher
+          </button>
+          <button class="action-btn" nz-button>
+            <i class="fas fa-book"></i> Create Course
+          </button>
+          <button class="action-btn" nz-button>
+            <i class="fas fa-dollar-sign"></i> Record Payment
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM ROW ==================== -->
+  <div class="bottom-row">
+    <!-- Top Courses -->
+    <div class="courses-card">
+      <div class="card-header">
+        <h4><i class="fas fa-trophy" style="color: #faa61a;"></i> Top Courses</h4>
+        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="course-list">
+        <div class="course-item" *ngFor="let course of topCourses">
+          <div class="course-info">
+            <div>
+              <div class="course-name">{{ course.name }}</div>
+              <div class="course-meta">
+                <span><i class="fas fa-users"></i> {{ course.students }} students</span>
+                <span><i class="fas fa-dollar-sign"></i> {{ course.revenue }}</span>
+              </div>
+            </div>
+            <span class="course-progress-text">{{ course.progress }}%</span>
+          </div>
+          <div class="course-progress">
+            <nz-progress [nzPercent]="course.progress" [nzStrokeColor]="course.color" nzSize="small"></nz-progress>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Registrations -->
+    <div class="registrations-card">
+      <div class="card-header">
+        <h4><i class="fas fa-user-graduate" style="color: #43b581;"></i> Recent Registrations</h4>
+        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <nz-table #registrationsTable [nzData]="recentRegistrations" [nzPageSize]="5" nzSize="middle" [nzShowPagination]="false">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of registrationsTable.data">
+            <td><strong>{{ data.name }}</strong></td>
+            <td>{{ data.course }}</td>
+            <td>{{ data.date }}</td>
+            <td>
+              <span class="status-badge" [style.background]="data.statusColor + '20'" [style.color]="data.statusColor">
+                {{ data.status }}
+              </span>
+            </td>
+            <td>
+              <button nz-button nzType="text" nzSize="small" class="action-icon-btn">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button nz-button nzType="text" nzSize="small" class="action-icon-btn">
+                <i class="fas fa-edit"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<header class="admin-header">
+  <div class="header-left">
+    <button class="menu-toggle" (click)="onToggleSidebar()">
+      <i class="fas" [class.fa-bars]="collapsed" [class.fa-times]="!collapsed"></i>
+    </button>
+    <div class="breadcrumb">
+      <span class="current-page">Dashboard</span>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <!-- Search -->
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search..." />
+    </div>
+
+    <!-- Notifications -->
+    <div class="notification-wrapper">
+      <button class="notification-btn" nz-dropdown [nzDropdownMenu]="notificationMenu">
+        <i class="fas fa-bell"></i>
+        <span class="badge">3</span>
+      </button>
+      <nz-dropdown-menu #notificationMenu="nzDropdownMenu">
+        <div class="notification-dropdown">
+          <div class="dropdown-header">
+            <span>Notifications</span>
+            <a href="#">Mark all as read</a>
+          </div>
+          <div class="notification-list">
+            <div class="notification-item" *ngFor="let notif of notifications">
+              <div class="notification-icon" [style.background]="notif.color">
+                <i class="fas {{ notif.icon }}"></i>
+              </div>
+              <div class="notification-content">
+                <div class="notification-message">{{ notif.message }}</div>
+                <div class="notification-time">{{ notif.time }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-footer">
+            <a href="#">View all notifications</a>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+    </div>
+
+    <!-- User Profile -->
+    <div class="user-profile" nz-dropdown [nzDropdownMenu]="userMenu">
+      <div class="user-avatar">
+        {{ authService.getCurrentUser()?.firstName?.[0] || 'A' }}
+      </div>
+      <span class="user-name">{{ authService.getCurrentUser()?.firstName || 'Admin' }}</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <nz-dropdown-menu #userMenu="nzDropdownMenu">
+      <ul class="user-dropdown" nz-menu>
+        <li nz-menu-item>
+          <i class="fas fa-user"></i> Profile
+        </li>
+        <li nz-menu-item>
+          <i class="fas fa-cog"></i> Settings
+        </li>
+        <li nz-menu-divider></li>
+        <li nz-menu-item (click)="logout()">
+          <i class="fas fa-sign-out-alt" style="color: #f04747;"></i> 
+          <span style="color: #f04747;">Logout</span>
+        </li>
+      </ul>
+    </nz-dropdown-menu>
+  </div>
+</header>

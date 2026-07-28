@@ -1,0 +1,175 @@
+<!-- src/app/features/student/dashboard/dashboard.component.html -->
+<div class="student-dashboard">
+  <!-- ==================== PAGE HEADER ==================== -->
+  <div class="page-header">
+    <div>
+      <h2>
+        <i class="fas fa-graduation-cap"></i> Student Dashboard
+      </h2>
+      <p class="text-muted">Welcome back, {{ user?.firstName || 'Student' }}! Here's your academic overview.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" nz-button>
+        <i class="fas fa-calendar-alt"></i> This Semester
+      </button>
+      <button class="btn-primary" nz-button nzType="primary">
+        <i class="fas fa-file-alt"></i> View Report
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== STATISTICS CARDS ==================== -->
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-icon" [style.background]="stat.bgColor" [style.color]="stat.color">
+        <i class="fas {{ stat.icon }}"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">{{ stat.value }}</div>
+        <div class="stat-title">{{ stat.title }}</div>
+        <div class="stat-growth" [style.color]="stat.color">
+          <i class="fas fa-arrow-up"></i> {{ stat.growth }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK STATS ROW ==================== -->
+  <div class="quick-stats-row">
+    <div class="quick-stat">
+      <span class="quick-stat-label">Total Courses</span>
+      <span class="quick-stat-value">{{ quickStats.totalCourses }}</span>
+    </div>
+    <div class="quick-stat-divider"></div>
+    <div class="quick-stat">
+      <span class="quick-stat-label">Completed</span>
+      <span class="quick-stat-value">{{ quickStats.completedCourses }}</span>
+    </div>
+    <div class="quick-stat-divider"></div>
+    <div class="quick-stat">
+      <span class="quick-stat-label">Attendance</span>
+      <span class="quick-stat-value">{{ quickStats.averageAttendance }}%</span>
+    </div>
+    <div class="quick-stat-divider"></div>
+    <div class="quick-stat">
+      <span class="quick-stat-label">Upcoming Deadlines</span>
+      <span class="quick-stat-value">{{ quickStats.upcomingDeadlines }}</span>
+    </div>
+  </div>
+
+  <!-- ==================== MIDDLE ROW ==================== -->
+  <div class="middle-row">
+    <!-- Current Courses -->
+    <div class="courses-card">
+      <div class="card-header">
+        <h4><i class="fas fa-book-open" style="color: #667eea;"></i> My Current Courses</h4>
+        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="course-list">
+        <div class="course-item" *ngFor="let course of currentCourses">
+          <div class="course-info">
+            <div>
+              <div class="course-name">{{ course.name }}</div>
+              <div class="course-meta">
+                <span><i class="fas fa-code"></i> {{ course.code }}</span>
+                <span><i class="fas fa-user"></i> {{ course.instructor }}</span>
+              </div>
+            </div>
+            <span class="course-progress-text">{{ course.progress }}%</span>
+          </div>
+          <div class="course-progress">
+            <nz-progress [nzPercent]="course.progress" [nzStrokeColor]="course.color" nzSize="small"></nz-progress>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Deadlines & Quick Actions -->
+    <div class="deadlines-card">
+      <div class="card-header">
+        <h4><i class="fas fa-clock" style="color: #faa61a;"></i> Upcoming Deadlines</h4>
+        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="deadline-list">
+        <div class="deadline-item" *ngFor="let deadline of upcomingDeadlines">
+          <div class="deadline-dot" [style.background]="deadline.typeColor"></div>
+          <div class="deadline-content">
+            <div class="deadline-title">{{ deadline.title }}</div>
+            <div class="deadline-date"><i class="far fa-calendar"></i> {{ deadline.date }}</div>
+          </div>
+          <span class="deadline-days" [style.color]="deadline.daysLeft <= 3 ? '#f04747' : '#667eea'">
+            {{ deadline.daysLeft }} days
+          </span>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h5>Quick Actions</h5>
+        <div class="actions-grid">
+          <button class="action-btn" nz-button>
+            <i class="fas fa-book"></i> Browse Courses
+          </button>
+          <button class="action-btn" nz-button>
+            <i class="fas fa-dollar-sign"></i> Pay Fees
+          </button>
+          <button class="action-btn" nz-button>
+            <i class="fas fa-user-edit"></i> Edit Profile
+          </button>
+          <button class="action-btn" nz-button>
+            <i class="fas fa-envelope"></i> Messages
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM ROW ==================== -->
+  <div class="bottom-row">
+    <!-- Recent Grades -->
+    <div class="grades-card">
+      <div class="card-header">
+        <h4><i class="fas fa-star" style="color: #faa61a;"></i> Recent Grades</h4>
+        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="grade-list">
+        <div class="grade-item" *ngFor="let grade of recentGrades">
+          <div class="grade-info">
+            <div>
+              <div class="grade-course">{{ grade.course }}</div>
+              <div class="grade-assignment">{{ grade.assignment }}</div>
+            </div>
+            <span class="grade-status" [style.background]="grade.statusColor + '20'" [style.color]="grade.statusColor">
+              {{ grade.status }}
+            </span>
+          </div>
+          <div class="grade-score">
+            <span class="grade-value">{{ grade.score }}%</span>
+            <span class="grade-letter" [style.background]="grade.statusColor + '20'" [style.color]="grade.statusColor">
+              {{ grade.grade }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="activities-card">
+      <div class="card-header">
+        <h4><i class="fas fa-bolt" style="color: #667eea;"></i> Recent Activities</h4>
+        <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item" *ngFor="let activity of recentActivities">
+          <div class="activity-avatar" [style.background]="activity.color">
+            {{ activity.avatar }}
+          </div>
+          <div class="activity-content">
+            <div class="activity-user">{{ activity.user }}</div>
+            <div class="activity-action">{{ activity.action }}</div>
+            <div class="activity-time"><i class="far fa-clock"></i> {{ activity.time }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
