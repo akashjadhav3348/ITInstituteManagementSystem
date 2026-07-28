@@ -1,0 +1,1125 @@
+// src/app/features/admin/students/student-list/student-list.component.scss
+.student-list-container {
+  padding: 24px;
+  background: #f0f2f5;
+  min-height: calc(100vh - 64px);
+
+  // ==================== PAGE HEADER ====================
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a1a2e;
+
+      i {
+        color: #667eea;
+        margin-right: 12px;
+      }
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: #888;
+      font-size: 14px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+
+      .btn-export {
+        border: 1px solid #e1e5e9;
+        background: white;
+        color: #555;
+        border-radius: 8px;
+        padding: 8px 16px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+
+        &:hover {
+          border-color: #667eea;
+          color: #667eea;
+        }
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+      }
+    }
+  }
+
+  // ==================== STATS ROW ====================
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+
+      .stat-info {
+        .stat-label {
+          display: block;
+          font-size: 13px;
+          color: #888;
+          margin-bottom: 4px;
+        }
+
+        .stat-value {
+          font-size: 24px;
+          font-weight: 700;
+          color: #1a1a2e;
+        }
+      }
+
+      i {
+        font-size: 32px;
+        opacity: 0.7;
+      }
+
+      &.total i { color: #667eea; }
+      &.active i { color: #43b581; }
+      &.graduated i { color: #faa61a; }
+      &.suspended i { color: #f04747; }
+    }
+  }
+
+  // ==================== SEARCH FILTERS ====================
+  .search-filters {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    .filter-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+
+      .search-box {
+        flex: 1;
+        min-width: 200px;
+        display: flex;
+        align-items: center;
+        background: #f3f4f6;
+        border-radius: 8px;
+        padding: 8px 14px;
+        gap: 10px;
+
+        i {
+          color: #9ca3af;
+        }
+
+        input {
+          border: none;
+          background: none;
+          outline: none;
+          font-size: 14px;
+          color: #1a1a2e;
+          width: 100%;
+
+          &::placeholder {
+            color: #9ca3af;
+          }
+        }
+      }
+
+      .filter-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+
+        .filter-select,
+        .filter-input {
+          padding: 8px 12px;
+          border: 1px solid #e1e5e9;
+          border-radius: 8px;
+          background: white;
+          font-size: 14px;
+          color: #1a1a2e;
+          min-width: 130px;
+
+          &:focus {
+            border-color: #667eea;
+            outline: none;
+          }
+        }
+      }
+
+      .filter-actions {
+        display: flex;
+        gap: 8px;
+        margin-left: auto;
+
+        .btn-search {
+          background: #667eea;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          padding: 8px 16px;
+          cursor: pointer;
+          transition: all 0.2s;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 14px;
+
+          &:hover {
+            background: #5a6fd6;
+          }
+        }
+
+        .btn-reset {
+          background: #f3f4f6;
+          color: #555;
+          border: none;
+          border-radius: 8px;
+          padding: 8px 16px;
+          cursor: pointer;
+          transition: all 0.2s;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 14px;
+
+          &:hover {
+            background: #e5e7eb;
+          }
+        }
+      }
+    }
+  }
+
+  // ==================== BULK ACTIONS ====================
+  .bulk-actions {
+    background: white;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #667eea;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .bulk-info {
+      span {
+        font-weight: 500;
+        color: #1a1a2e;
+        font-size: 14px;
+      }
+    }
+
+    .bulk-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      .bulk-btn {
+        padding: 6px 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+        transition: all 0.2s;
+        background: #e8ecf1;
+        color: #555;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        &:hover {
+          background: #d5d9e0;
+        }
+
+        i {
+          margin-right: 0;
+        }
+
+        &.danger {
+          color: #f04747;
+          &:hover {
+            background: #fde8e8;
+          }
+        }
+      }
+    }
+  }
+
+  // ==================== TABLE ====================
+  .table-container {
+    background: white;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+
+    // Checkbox
+    .checkbox-container {
+      display: block;
+      position: relative;
+      padding-left: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      user-select: none;
+
+      input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+
+        &:checked ~ .checkmark {
+          background: #667eea;
+          border-color: #667eea;
+        }
+
+        &:checked ~ .checkmark:after {
+          display: block;
+        }
+      }
+
+      .checkmark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 18px;
+        width: 18px;
+        background: white;
+        border: 2px solid #d1d5db;
+        border-radius: 4px;
+        transition: all 0.2s;
+
+        &:after {
+          content: '';
+          position: absolute;
+          display: none;
+          left: 5px;
+          top: 2px;
+          width: 5px;
+          height: 10px;
+          border: solid white;
+          border-width: 0 2px 2px 0;
+          transform: rotate(45deg);
+        }
+      }
+    }
+
+    // Student Info
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e5e7eb;
+        flex-shrink: 0;
+      }
+
+      .student-name {
+        font-weight: 600;
+        color: #1a1a2e;
+        font-size: 14px;
+      }
+
+      .student-email {
+        font-size: 12px;
+        color: #888;
+      }
+    }
+
+    // Badges
+    .course-badge {
+      background: rgba(102, 126, 234, 0.12);
+      color: #667eea;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .batch-badge {
+      background: rgba(67, 181, 129, 0.12);
+      color: #43b581;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .enrollment-date {
+      font-size: 13px;
+      color: #555;
+    }
+
+    // ==================== FEES CELL ====================
+    .fees-cell {
+      min-width: 150px;
+      
+      .fees-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+        
+        .fee-total {
+          font-weight: 700;
+          font-size: 15px;
+          color: #1a1a2e;
+        }
+        
+        .fee-status {
+          font-size: 10px;
+          font-weight: 600;
+          padding: 2px 10px;
+          border-radius: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.3px;
+          
+          &.paid {
+            background: rgba(67, 181, 129, 0.15);
+            color: #43b581;
+          }
+          
+          &.partial {
+            background: rgba(250, 166, 26, 0.15);
+            color: #faa61a;
+          }
+          
+          &.unpaid {
+            background: rgba(240, 71, 71, 0.15);
+            color: #f04747;
+          }
+        }
+      }
+      
+      .fee-progress-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 0;
+        
+        .fee-progress {
+          flex: 1;
+          height: 6px;
+          background: #f0f2f5;
+          border-radius: 3px;
+          overflow: hidden;
+          
+          .fee-progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+          }
+        }
+        
+        .fee-percentage {
+          font-size: 12px;
+          font-weight: 600;
+          color: #1a1a2e;
+          min-width: 36px;
+          text-align: right;
+        }
+      }
+      
+      .fees-details {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        
+        .fee-paid {
+          color: #43b581;
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          
+          i {
+            font-size: 10px;
+          }
+        }
+        
+        .fee-due {
+          color: #f04747;
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          
+          i {
+            font-size: 10px;
+          }
+        }
+      }
+    }
+
+    // Attendance
+    .attendance-info {
+      .attendance-value {
+        font-weight: 600;
+        color: #1a1a2e;
+        font-size: 14px;
+      }
+
+      .attendance-bar {
+        width: 80px;
+        height: 4px;
+        background: #f0f2f5;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 4px;
+
+        .attendance-fill {
+          height: 100%;
+          border-radius: 4px;
+          transition: width 0.6s ease;
+        }
+      }
+    }
+
+    // Status Badge
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+    }
+
+    // Action Buttons
+    .action-buttons {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+
+      .action-btn {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+          font-size: 14px;
+        }
+
+        &.view {
+          background: rgba(102, 126, 234, 0.1);
+          color: #667eea;
+          &:hover { background: rgba(102, 126, 234, 0.2); }
+        }
+
+        &.edit {
+          background: rgba(250, 166, 26, 0.1);
+          color: #faa61a;
+          &:hover { background: rgba(250, 166, 26, 0.2); }
+        }
+
+        &.delete {
+          background: rgba(240, 71, 71, 0.1);
+          color: #f04747;
+          &:hover { background: rgba(240, 71, 71, 0.2); }
+        }
+      }
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    // Table Overrides
+    ::ng-deep .ant-table {
+      border-radius: 12px;
+      overflow-x: auto;
+
+      .ant-table-thead > tr > th {
+        background: #f8f9fa;
+        font-weight: 600;
+        color: #555;
+        border-bottom: 2px solid #e8ecf1;
+        padding: 12px 16px;
+        white-space: nowrap;
+      }
+
+      .ant-table-tbody > tr > td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #f0f2f5;
+        vertical-align: middle;
+      }
+
+      .ant-table-tbody > tr:hover > td {
+        background: #f8f9ff;
+      }
+
+      .ant-table-content {
+        overflow-x: auto;
+      }
+    }
+  }
+
+  // Delete Modal
+  .delete-modal-content {
+    p {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: #1a1a2e;
+
+      &.text-muted {
+        color: #888;
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+// ==================== RESPONSIVE BREAKPOINTS ====================
+
+// Tablet Landscape (1200px and below)
+@media (max-width: 1200px) {
+  .student-list-container {
+    padding: 20px;
+
+    .stats-row {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .page-header h2 {
+      font-size: 24px;
+    }
+  }
+}
+
+// Tablet Portrait (992px and below)
+@media (max-width: 992px) {
+  .student-list-container {
+    padding: 16px;
+
+    .search-filters .filter-row {
+      flex-direction: column;
+      align-items: stretch;
+
+      .search-box {
+        min-width: auto;
+      }
+
+      .filter-group {
+        width: 100%;
+        flex-wrap: wrap;
+
+        .filter-select,
+        .filter-input {
+          flex: 1;
+          min-width: 100px;
+        }
+      }
+
+      .filter-actions {
+        width: 100%;
+        margin-left: 0;
+        
+        .btn-search,
+        .btn-reset {
+          flex: 1;
+          justify-content: center;
+        }
+      }
+    }
+
+    .bulk-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+
+      .bulk-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    .table-container {
+      ::ng-deep .ant-table {
+        font-size: 13px;
+      }
+
+      .student-info .student-email {
+        font-size: 11px;
+      }
+
+      .action-buttons .action-btn {
+        width: 28px;
+        height: 28px;
+        
+        i {
+          font-size: 12px;
+        }
+      }
+
+      .fees-cell {
+        min-width: 120px;
+        
+        .fees-header .fee-total {
+          font-size: 13px;
+        }
+        
+        .fee-progress-container .fee-percentage {
+          font-size: 11px;
+          min-width: 30px;
+        }
+      }
+    }
+  }
+}
+
+// Mobile (768px and below)
+@media (max-width: 768px) {
+  .student-list-container {
+    padding: 12px;
+
+    .page-header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+
+      .header-actions {
+        width: 100%;
+        
+        .btn-export,
+        .btn-primary {
+          flex: 1;
+          justify-content: center;
+        }
+      }
+    }
+
+    .stats-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+
+      .stat-card {
+        padding: 12px 16px;
+
+        .stat-info .stat-value {
+          font-size: 20px;
+        }
+
+        i {
+          font-size: 24px;
+        }
+      }
+    }
+
+    .search-filters {
+      padding: 12px 16px;
+
+      .filter-row .filter-group {
+        flex-direction: column;
+
+        .filter-select,
+        .filter-input {
+          width: 100%;
+          min-width: auto;
+        }
+      }
+    }
+
+    .table-container {
+      border-radius: 8px;
+
+      ::ng-deep .ant-table {
+        font-size: 12px;
+
+        .ant-table-thead > tr > th,
+        .ant-table-tbody > tr > td {
+          padding: 8px 10px;
+        }
+      }
+
+      .student-info {
+        gap: 8px;
+
+        .avatar {
+          width: 32px;
+          height: 32px;
+        }
+
+        .student-name {
+          font-size: 12px;
+        }
+
+        .student-email {
+          font-size: 10px;
+        }
+      }
+
+      .course-badge,
+      .batch-badge {
+        font-size: 10px;
+        padding: 2px 8px;
+      }
+
+      .fees-cell {
+        min-width: 100px;
+        
+        .fees-header {
+          flex-wrap: wrap;
+          gap: 2px;
+          
+          .fee-total {
+            font-size: 12px;
+          }
+          
+          .fee-status {
+            font-size: 9px;
+            padding: 1px 8px;
+          }
+        }
+        
+        .fee-progress-container .fee-percentage {
+          font-size: 10px;
+          min-width: 28px;
+        }
+        
+        .fees-details {
+          font-size: 10px;
+          flex-wrap: wrap;
+          gap: 2px;
+        }
+      }
+
+      .attendance-info {
+        .attendance-value {
+          font-size: 12px;
+        }
+
+        .attendance-bar {
+          width: 60px;
+        }
+      }
+
+      .status-badge {
+        font-size: 10px;
+        padding: 2px 8px;
+      }
+
+      .action-buttons {
+        gap: 2px;
+
+        .action-btn {
+          width: 24px;
+          height: 24px;
+          
+          i {
+            font-size: 10px;
+          }
+        }
+      }
+
+      // Hide less important columns on mobile
+      .hide-mobile {
+        display: none;
+      }
+    }
+
+    .delete-modal-content {
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+// Small Mobile (480px and below)
+@media (max-width: 480px) {
+  .student-list-container {
+    padding: 8px;
+
+    .page-header h2 {
+      font-size: 20px;
+    }
+
+    .stats-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+
+      .stat-card {
+        padding: 10px 12px;
+
+        .stat-info .stat-value {
+          font-size: 18px;
+        }
+
+        .stat-info .stat-label {
+          font-size: 11px;
+        }
+
+        i {
+          font-size: 20px;
+        }
+      }
+    }
+
+    .search-filters {
+      padding: 10px 12px;
+
+      .filter-row {
+        gap: 8px;
+      }
+    }
+
+    .bulk-actions {
+      padding: 10px 12px;
+
+      .bulk-info span {
+        font-size: 12px;
+      }
+
+      .bulk-buttons .bulk-btn {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+    }
+
+    .table-container {
+      ::ng-deep .ant-table {
+        font-size: 11px;
+
+        .ant-table-thead > tr > th,
+        .ant-table-tbody > tr > td {
+          padding: 6px 8px;
+        }
+      }
+
+      .fees-cell {
+        min-width: 80px;
+        
+        .fees-header .fee-total {
+          font-size: 11px;
+        }
+        
+        .fee-progress-container {
+          gap: 4px;
+          
+          .fee-percentage {
+            font-size: 9px;
+            min-width: 24px;
+          }
+        }
+        
+        .fees-details {
+          font-size: 9px;
+        }
+      }
+    }
+  }
+}
+
+// src/app/features/admin/students/student-list/student-list.component.scss
+// Add these styles at the end of your existing SCSS file
+
+// ==================== BOOTSTRAP PAGINATION ====================
+.pagination-wrapper {
+  padding: 16px 0 8px;
+  border-top: 1px solid #e8ecf1;
+  
+  .pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    
+    .pagination-info {
+      color: #666;
+      font-size: 14px;
+      
+      strong {
+        color: #1a1a2e;
+        font-weight: 600;
+      }
+    }
+    
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      
+      .page-size-selector {
+        .form-select {
+          padding: 4px 28px 4px 12px;
+          font-size: 13px;
+          border-radius: 6px;
+          border: 1px solid #d1d5db;
+          background-color: white;
+          cursor: pointer;
+          
+          &:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+          }
+        }
+      }
+      
+      .pagination {
+        margin: 0;
+        gap: 2px;
+        
+        .page-item {
+          .page-link {
+            padding: 6px 12px;
+            font-size: 13px;
+            color: #555;
+            border: 1px solid #e1e5e9;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            
+            &:hover {
+              background: #f8f9ff;
+              border-color: #667eea;
+              color: #667eea;
+            }
+            
+            i {
+              font-size: 12px;
+            }
+          }
+          
+          &.active .page-link {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+            
+            &:hover {
+              background: #5a6fd6;
+              border-color: #5a6fd6;
+            }
+          }
+          
+          &.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+            
+            &:hover {
+              background: white;
+              border-color: #e1e5e9;
+              color: #555;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Pagination
+@media (max-width: 768px) {
+  .pagination-wrapper {
+    .pagination-container {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      
+      .pagination-info {
+        text-align: center;
+        font-size: 13px;
+      }
+      
+      .pagination-controls {
+        justify-content: center;
+        gap: 12px;
+        
+        .page-size-selector {
+          width: 100%;
+          
+          .form-select {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-wrapper {
+    .pagination-container {
+      .pagination-controls {
+        .pagination {
+          .page-item .page-link {
+            padding: 4px 8px;
+            font-size: 11px;
+          }
+        }
+      }
+    }
+  }
+}

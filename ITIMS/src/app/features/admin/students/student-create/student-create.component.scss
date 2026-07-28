@@ -1,0 +1,428 @@
+// src/app/features/admin/students/student-create/student-create.component.scss
+.student-form-page {
+  padding: 24px;
+  background: #f0f2f5;
+  min-height: calc(100vh - 64px);
+
+  // Page Header
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a1a2e;
+
+      i {
+        color: #667eea;
+        margin-right: 12px;
+      }
+    }
+
+    .text-muted {
+      margin: 4px 0 0;
+      color: #888;
+      font-size: 14px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+
+      .btn-outline {
+        border: 1px solid #e1e5e9;
+        background: white;
+        color: #555;
+        border-radius: 8px;
+        padding: 8px 20px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+
+        &:hover {
+          border-color: #667eea;
+          color: #667eea;
+        }
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+
+        &:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+
+  // Form
+  .student-form {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+
+      .form-section {
+        background: #fafbfc;
+        border-radius: 10px;
+        padding: 20px;
+        border: 1px solid #e8ecf1;
+
+        .section-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 16px;
+          padding-bottom: 10px;
+          border-bottom: 2px solid #e8ecf1;
+
+          h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a2e;
+
+            i {
+              color: #667eea;
+              margin-right: 8px;
+            }
+          }
+
+          .required-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 12px;
+            border-radius: 12px;
+            background: #667eea20;
+            color: #667eea;
+          }
+        }
+
+        .form-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+
+        .form-group {
+          margin-bottom: 14px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 4px;
+
+            .required {
+              color: #f04747;
+              margin-left: 2px;
+            }
+          }
+
+          .form-control {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1a1a2e;
+            transition: all 0.2s;
+            background: white;
+
+            &:focus {
+              border-color: #667eea;
+              outline: none;
+              box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+            &.is-invalid {
+              border-color: #f04747;
+              
+              &:focus {
+                box-shadow: 0 0 0 3px rgba(240, 71, 71, 0.1);
+              }
+            }
+
+            &.is-valid {
+              border-color: #43b581;
+            }
+
+            textarea {
+              resize: vertical;
+              min-height: 60px;
+            }
+          }
+
+          .invalid-feedback {
+            font-size: 12px;
+            color: #f04747;
+            margin-top: 4px;
+            display: block;
+
+            span {
+              display: block;
+            }
+          }
+
+          .input-group {
+            display: flex;
+            align-items: center;
+
+            .input-group-text {
+              padding: 8px 12px;
+              background: #f3f4f6;
+              border: 1px solid #d1d5db;
+              border-right: none;
+              border-radius: 6px 0 0 6px;
+              color: #555;
+              font-weight: 500;
+            }
+
+            .form-control {
+              border-radius: 0 6px 6px 0;
+
+              &:focus {
+                border-color: #667eea;
+              }
+            }
+          }
+
+          select.form-control {
+            appearance: auto;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+
+    // Fee Calculator
+    .fee-calc {
+      display: flex;
+      gap: 24px;
+      padding: 12px 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-top: 12px;
+
+      .fee-calc-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+
+        span {
+          color: #666;
+        }
+
+        strong {
+          color: #1a1a2e;
+          font-weight: 600;
+        }
+
+        .fee-status {
+          display: inline-block;
+          padding: 2px 12px;
+          border-radius: 12px;
+          font-size: 12px;
+          font-weight: 600;
+
+          &.paid {
+            background: #43b58120;
+            color: #43b581;
+          }
+
+          &.partial {
+            background: #faa61a20;
+            color: #faa61a;
+          }
+
+          &.unpaid {
+            background: #f0474720;
+            color: #f04747;
+          }
+        }
+      }
+    }
+  }
+
+  // Form Actions
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e8ecf1;
+
+    button {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      &.btn-reset {
+        background: #f3f4f6;
+        color: #555;
+        border: none;
+
+        &:hover {
+          background: #e5e7eb;
+        }
+      }
+
+      &.btn-cancel {
+        background: white;
+        color: #555;
+        border: 1px solid #d1d5db;
+
+        &:hover {
+          border-color: #f04747;
+          color: #f04747;
+        }
+      }
+
+      &.btn-submit {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+
+        &:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 992px) {
+  .student-form-page {
+    .student-form .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .student-form-page {
+    padding: 16px;
+
+    .page-header {
+      flex-direction: column;
+      align-items: stretch;
+
+      .header-actions {
+        width: 100%;
+
+        button {
+          flex: 1;
+          justify-content: center;
+        }
+      }
+    }
+
+    .student-form {
+      padding: 16px;
+
+      .form-grid {
+        gap: 12px;
+
+        .form-section {
+          padding: 16px;
+
+          .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+          }
+        }
+      }
+    }
+
+    .form-actions {
+      flex-direction: column;
+
+      button {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .student-form-page {
+    padding: 12px;
+
+    .page-header h2 {
+      font-size: 20px;
+    }
+
+    .student-form {
+      padding: 12px;
+
+      .form-section {
+        padding: 12px;
+
+        .section-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+      }
+    }
+
+    .fee-calc {
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
+}

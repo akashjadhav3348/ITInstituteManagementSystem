@@ -1,1 +1,330 @@
-<p>student-profile works!</p>
+<!-- src/app/features/admin/students/student-profile/student-profile.component.html -->
+<div class="student-profile-page">
+  <!-- Loading State -->
+  <div *ngIf="isLoading; else profileContent" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading student profile...</p>
+  </div>
+
+  <!-- Profile Content -->
+  <ng-template #profileContent>
+    <div class="student-profile" *ngIf="student" id="student-profile-content">
+      <!-- ==================== PRINT CONTENT ==================== -->
+      <div id="profile-content-print">
+        <!-- Print Header -->
+        <div class="print-header">
+          <h1>ITIMS - Student Profile</h1>
+          <p>Generated on: {{ today | date:'medium' }}</p>
+        </div>
+
+        <!-- ==================== HEADER ==================== -->
+        <div class="profile-header">
+          <div class="profile-header-left">
+            <button class="back-btn no-print" (click)="goBack()" title="Back to Students">
+              <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="profile-avatar">
+              <img [src]="student.avatar" alt="Avatar" />
+              <div class="avatar-status" [style.background]="getStatusColor(student.status)"></div>
+            </div>
+            <div class="profile-header-info">
+              <h2>{{ student.name }}</h2>
+              <p class="student-id"><i class="fas fa-id-badge"></i> ID: {{ student.id }}</p>
+              <div class="header-badges">
+                <span 
+                  class="status-badge" 
+                  [style.background]="getStatusColor(student.status) + '20'"
+                  [style.color]="getStatusColor(student.status)"
+                >
+                  <span class="status-dot" [style.background]="getStatusColor(student.status)"></span>
+                  {{ student.status }}
+                </span>
+                <span class="enrollment-badge">
+                  <i class="fas fa-calendar-alt"></i> Enrolled: {{ student.enrollmentDate | date:'mediumDate' }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-actions no-print">
+            <button class="action-btn print" (click)="printProfile()">
+              <i class="fas fa-print"></i> Print
+            </button>
+            <button class="action-btn edit" (click)="editStudent()">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="action-btn message" (click)="sendMessage()">
+              <i class="fas fa-envelope"></i> Message
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== CONTENT ==================== -->
+        <div class="profile-content">
+          <!-- ===== Row 1: Personal & Contact ===== -->
+          <div class="info-row">
+            <!-- Personal Information -->
+            <div class="info-section personal">
+              <div class="section-header">
+                <h3><i class="fas fa-user"></i> Personal Information</h3>
+                <span class="section-badge">Verified</span>
+              </div>
+              <div class="info-grid">
+                <div class="info-item">
+                  <label>Full Name</label>
+                  <span><strong>{{ student.name }}</strong></span>
+                </div>
+                <div class="info-item">
+                  <label>Email Address</label>
+                  <span><i class="fas fa-envelope"></i> {{ student.email }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Phone Number</label>
+                  <span><i class="fas fa-phone"></i> {{ student.phone }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Date of Birth</label>
+                  <span><i class="fas fa-calendar"></i> {{ student.dateOfBirth | date:'mediumDate' }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Gender</label>
+                  <span><i class="fas fa-venus-mars"></i> {{ student.gender }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Nationality</label>
+                  <span><i class="fas fa-flag"></i> {{ student.nationality }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Blood Group</label>
+                  <span class="blood-group"><i class="fas fa-tint"></i> {{ student.bloodGroup }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Student ID</label>
+                  <span class="student-id-value"><i class="fas fa-id-card"></i> {{ student.id }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="info-section address">
+              <div class="section-header">
+                <h3><i class="fas fa-map-marker-alt"></i> Address</h3>
+              </div>
+              <div class="address-display">
+                <div class="address-icon">
+                  <i class="fas fa-home"></i>
+                </div>
+                <div class="address-details">
+                  <p>{{ student.address }}</p>
+                  <p>{{ student.city }}, {{ student.state }} {{ student.zipCode }}</p>
+                </div>
+              </div>
+              <div class="address-map no-print">
+                <div class="map-placeholder">
+                  <i class="fas fa-map"></i>
+                  <span>Location Map</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Row 2: Guardian & Academic Summary ===== -->
+          <div class="info-row">
+            <!-- Guardian Information -->
+            <div class="info-section guardian">
+              <div class="section-header">
+                <h3><i class="fas fa-user-friends"></i> Guardian Information</h3>
+              </div>
+              <div class="info-grid">
+                <div class="info-item">
+                  <label>Guardian Name</label>
+                  <span><i class="fas fa-user"></i> {{ student.guardianName }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Guardian Phone</label>
+                  <span><i class="fas fa-phone"></i> {{ student.guardianPhone }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Guardian Email</label>
+                  <span><i class="fas fa-envelope"></i> {{ student.guardianEmail }}</span>
+                </div>
+                <div class="info-item">
+                  <label>Relationship</label>
+                  <span><i class="fas fa-heart"></i> Parent</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Academic Summary -->
+            <div class="info-section academic-summary">
+              <div class="section-header">
+                <h3><i class="fas fa-graduation-cap"></i> Academic Summary</h3>
+              </div>
+              <div class="summary-stats">
+                <div class="summary-item">
+                  <span class="summary-label">Course</span>
+                  <span class="summary-value course-badge">{{ student.course }}</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Batch</span>
+                  <span class="summary-value batch-badge">{{ student.batch }}</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Attendance</span>
+                  <div class="attendance-info">
+                    <span class="attendance-value">{{ student.attendance }}%</span>
+                    <div class="attendance-bar">
+                      <div 
+                        class="attendance-fill" 
+                        [style.width.%]="student.attendance"
+                        [style.background]="student.attendance >= 80 ? '#43b581' : student.attendance >= 60 ? '#faa61a' : '#f04747'"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Fees Status</span>
+                  <div class="fees-info">
+                    <div class="fee-amount">Total: ₹{{ student.fees.total }}</div>
+                    <div class="fee-progress">
+                      <nz-progress 
+                        [nzPercent]="(student.fees.paid / student.fees.total * 100) | number:'1.0-0'"
+                        nzSize="small"
+                        [nzStrokeColor]="{
+                          '0%': '#f04747',
+                          '50%': '#faa61a',
+                          '100%': '#43b581'
+                        }"
+                      ></nz-progress>
+                    </div>
+                    <div class="fee-detail">
+                      <span class="paid"><i class="fas fa-check-circle"></i> Paid: ₹{{ student.fees.paid }}</span>
+                      <span class="due"><i class="fas fa-exclamation-circle"></i> Due: ₹{{ student.fees.due }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Row 3: Academic Records (Table) ===== -->
+          <div class="info-section academic-records">
+            <div class="section-header">
+              <h3><i class="fas fa-table"></i> Academic Records</h3>
+              <div class="section-actions no-print">
+                <button class="btn-outline-sm">
+                  <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn-outline-sm">
+                  <i class="fas fa-chart-line"></i> Analytics
+                </button>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="records-table">
+                <thead>
+                  <tr>
+                    <th>Semester</th>
+                    <th>Course</th>
+                    <th>Credits</th>
+                    <th>Grade</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let record of academicRecords">
+                    <td><span class="semester-badge">{{ record.semester }}</span></td>
+                    <td><strong>{{ record.course }}</strong></td>
+                    <td>{{ record.credits }}</td>
+                    <td>
+                      <span class="grade-badge" [style.background]="getGradeColor(record.grade) + '20'" [style.color]="getGradeColor(record.grade)">
+                        {{ record.grade }}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="score-display">
+                        <span class="score-value">{{ record.score }}%</span>
+                        <div class="score-bar">
+                          <div class="score-fill" [style.width.%]="record.score" [style.background]="record.score >= 80 ? '#43b581' : record.score >= 60 ? '#faa61a' : '#f04747'"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="status-badge-sm" [style.background]="record.status === 'Completed' ? '#43b58120' : record.status === 'In Progress' ? '#faa61a20' : '#667eea20'" [style.color]="record.status === 'Completed' ? '#43b581' : record.status === 'In Progress' ? '#faa61a' : '#667eea'">
+                        {{ record.status }}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="6" class="table-footer">
+                      <span><i class="fas fa-info-circle"></i> Showing {{ academicRecords.length }} records</span>
+                      <span>GPA: 3.85 / 4.0</span>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- ===== Row 4: Payment History (Table) ===== -->
+          <div class="info-section payment-history">
+            <div class="section-header">
+              <h3><i class="fas fa-credit-card"></i> Payment History</h3>
+              <div class="section-actions no-print">
+                <button class="btn-outline-sm">
+                  <i class="fas fa-download"></i> Export
+                </button>
+                <button class="btn-primary-sm">
+                  <i class="fas fa-plus"></i> Add Payment
+                </button>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="payment-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Receipt</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let payment of paymentHistory">
+                    <td>{{ payment.date | date:'mediumDate' }}</td>
+                    <td><strong>₹{{ payment.amount }}</strong></td>
+                    <td><span class="method-badge">{{ payment.method }}</span></td>
+                    <td><span class="receipt-link"><i class="fas fa-receipt"></i> {{ payment.receipt }}</span></td>
+                    <td>
+                      <span class="payment-status" [style.background]="payment.status === 'Paid' ? '#43b58120' : '#faa61a20'" [style.color]="payment.status === 'Paid' ? '#43b581' : '#faa61a'">
+                        <span class="status-dot-sm" [style.background]="payment.status === 'Paid' ? '#43b581' : '#faa61a'"></span>
+                        {{ payment.status }}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="5" class="table-footer">
+                      <span><i class="fas fa-info-circle"></i> Total Paid: ₹{{ getTotalPaid() }}</span>
+                      <span>Total Due: ₹{{ getTotalDue() }}</span>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Print Footer -->
+        <div class="print-footer">
+          <p>This is a computer-generated document. No signature required.</p>
+          <p>© {{ currentYear }} ITIMS - All Rights Reserved</p>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</div>

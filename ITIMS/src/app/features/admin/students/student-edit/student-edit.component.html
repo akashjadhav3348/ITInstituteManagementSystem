@@ -1,1 +1,418 @@
-<p>student-edit works!</p>
+<!-- src/app/features/admin/students/student-edit/student-edit.component.html -->
+<div class="student-form-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h2>
+        <i class="fas fa-user-edit"></i> Edit Student
+      </h2>
+      <p class="text-muted">Update student information and academic records</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" (click)="onCancel()">
+        <i class="fas fa-times"></i> Cancel
+      </button>
+      <button class="btn-primary" (click)="onSubmit()" [disabled]="isLoading">
+        <i class="fas fa-save"></i> {{ isLoading ? 'Updating...' : 'Update Student' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isPageLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading student data...</p>
+  </div>
+
+  <!-- Form -->
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" class="student-form" *ngIf="!isPageLoading">
+    <div class="form-grid">
+      <!-- ===== Personal Information ===== -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3><i class="fas fa-user"></i> Personal Information</h3>
+          <span class="required-badge">Required</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="firstName" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['firstName'].invalid"
+              placeholder="Enter first name"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['firstName'].invalid">
+              <span *ngIf="f['firstName'].errors?.['required']">First name is required</span>
+              <span *ngIf="f['firstName'].errors?.['minlength']">First name must be at least 2 characters</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="lastName" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['lastName'].invalid"
+              placeholder="Enter last name"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['lastName'].invalid">
+              <span *ngIf="f['lastName'].errors?.['required']">Last name is required</span>
+              <span *ngIf="f['lastName'].errors?.['minlength']">Last name must be at least 2 characters</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input 
+              type="email" 
+              formControlName="email" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['email'].invalid"
+              placeholder="Enter email address"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['email'].invalid">
+              <span *ngIf="f['email'].errors?.['required']">Email is required</span>
+              <span *ngIf="f['email'].errors?.['email']">Please enter a valid email</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span class="required">*</span></label>
+            <input 
+              type="tel" 
+              formControlName="phone" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['phone'].invalid"
+              placeholder="+1 123-456-7890"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['phone'].invalid">
+              <span *ngIf="f['phone'].errors?.['required']">Phone number is required</span>
+              <span *ngIf="f['phone'].errors?.['pattern']">Please enter a valid phone number</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date of Birth <span class="required">*</span></label>
+            <input 
+              type="date" 
+              formControlName="dateOfBirth" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['dateOfBirth'].invalid"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['dateOfBirth'].invalid">
+              Date of birth is required
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Gender <span class="required">*</span></label>
+            <select 
+              formControlName="gender" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['gender'].invalid"
+            >
+              <option value="">Select Gender</option>
+              <option *ngFor="let gender of genders" [value]="gender">{{ gender }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="submitted && f['gender'].invalid">
+              Gender is required
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nationality <span class="required">*</span></label>
+            <select 
+              formControlName="nationality" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['nationality'].invalid"
+            >
+              <option value="">Select Nationality</option>
+              <option *ngFor="let nationality of nationalities" [value]="nationality">{{ nationality }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="submitted && f['nationality'].invalid">
+              Nationality is required
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Blood Group</label>
+            <select formControlName="bloodGroup" class="form-control">
+              <option value="">Select Blood Group</option>
+              <option *ngFor="let bloodGroup of bloodGroups" [value]="bloodGroup">{{ bloodGroup }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Address Information ===== -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3><i class="fas fa-map-marker-alt"></i> Address Information</h3>
+          <span class="required-badge">Required</span>
+        </div>
+        <div class="form-group">
+          <label>Address <span class="required">*</span></label>
+          <textarea 
+            formControlName="address" 
+            class="form-control" 
+            [class.is-invalid]="submitted && f['address'].invalid"
+            rows="2"
+            placeholder="Enter street address"
+          ></textarea>
+          <div class="invalid-feedback" *ngIf="submitted && f['address'].invalid">
+            Address is required
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>City <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="city" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['city'].invalid"
+              placeholder="Enter city"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['city'].invalid">
+              City is required
+            </div>
+          </div>
+          <div class="form-group">
+            <label>State <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="state" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['state'].invalid"
+              placeholder="Enter state"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['state'].invalid">
+              State is required
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Zip Code <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="zipCode" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['zipCode'].invalid"
+              placeholder="Enter zip code"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['zipCode'].invalid">
+              <span *ngIf="f['zipCode'].errors?.['required']">Zip code is required</span>
+              <span *ngIf="f['zipCode'].errors?.['pattern']">Please enter a valid zip code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Guardian Information ===== -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3><i class="fas fa-user-friends"></i> Guardian Information</h3>
+          <span class="required-badge">Required</span>
+        </div>
+        <div class="form-group">
+          <label>Guardian Name <span class="required">*</span></label>
+          <input 
+            type="text" 
+            formControlName="guardianName" 
+            class="form-control" 
+            [class.is-invalid]="submitted && f['guardianName'].invalid"
+            placeholder="Enter guardian's full name"
+          />
+          <div class="invalid-feedback" *ngIf="submitted && f['guardianName'].invalid">
+            Guardian name is required
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Guardian Phone <span class="required">*</span></label>
+            <input 
+              type="tel" 
+              formControlName="guardianPhone" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['guardianPhone'].invalid"
+              placeholder="+1 123-456-7890"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['guardianPhone'].invalid">
+              <span *ngIf="f['guardianPhone'].errors?.['required']">Guardian phone is required</span>
+              <span *ngIf="f['guardianPhone'].errors?.['pattern']">Please enter a valid phone number</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Guardian Email <span class="required">*</span></label>
+            <input 
+              type="email" 
+              formControlName="guardianEmail" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['guardianEmail'].invalid"
+              placeholder="Enter guardian's email"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['guardianEmail'].invalid">
+              <span *ngIf="f['guardianEmail'].errors?.['required']">Guardian email is required</span>
+              <span *ngIf="f['guardianEmail'].errors?.['email']">Please enter a valid email</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Relationship</label>
+          <select formControlName="guardianRelationship" class="form-control">
+            <option value="Parent">Parent</option>
+            <option value="Guardian">Guardian</option>
+            <option value="Sibling">Sibling</option>
+            <option value="Relative">Relative</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ===== Academic Information ===== -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3><i class="fas fa-graduation-cap"></i> Academic Information</h3>
+          <span class="required-badge">Required</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Course <span class="required">*</span></label>
+            <select 
+              formControlName="course" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['course'].invalid"
+            >
+              <option value="">Select Course</option>
+              <option *ngFor="let course of courses" [value]="course">{{ course }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="submitted && f['course'].invalid">
+              Course is required
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Batch <span class="required">*</span></label>
+            <select 
+              formControlName="batch" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['batch'].invalid"
+            >
+              <option value="">Select Batch</option>
+              <option *ngFor="let batch of batches" [value]="batch">{{ batch }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="submitted && f['batch'].invalid">
+              Batch is required
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Enrollment Date <span class="required">*</span></label>
+            <input 
+              type="date" 
+              formControlName="enrollmentDate" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['enrollmentDate'].invalid"
+            />
+            <div class="invalid-feedback" *ngIf="submitted && f['enrollmentDate'].invalid">
+              Enrollment date is required
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Status <span class="required">*</span></label>
+            <select 
+              formControlName="status" 
+              class="form-control" 
+              [class.is-invalid]="submitted && f['status'].invalid"
+            >
+              <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="submitted && f['status'].invalid">
+              Status is required
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Fee Information ===== -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3><i class="fas fa-money-bill-wave"></i> Fee Information</h3>
+          <span class="required-badge">Required</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Total Fees <span class="required">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input 
+                type="number" 
+                formControlName="totalFees" 
+                class="form-control" 
+                [class.is-invalid]="submitted && f['totalFees'].invalid"
+                placeholder="0"
+                min="0"
+              />
+            </div>
+            <div class="invalid-feedback" *ngIf="submitted && f['totalFees'].invalid">
+              <span *ngIf="f['totalFees'].errors?.['required']">Total fees is required</span>
+              <span *ngIf="f['totalFees'].errors?.['min']">Total fees must be greater than 0</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Paid Fees <span class="required">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input 
+                type="number" 
+                formControlName="paidFees" 
+                class="form-control" 
+                [class.is-invalid]="submitted && f['paidFees'].invalid"
+                placeholder="0"
+                min="0"
+              />
+            </div>
+            <div class="invalid-feedback" *ngIf="submitted && f['paidFees'].invalid">
+              <span *ngIf="f['paidFees'].errors?.['required']">Paid fees is required</span>
+              <span *ngIf="f['paidFees'].errors?.['min']">Paid fees must be greater than or equal to 0</span>
+            </div>
+          </div>
+        </div>
+        <div class="fee-calc" *ngIf="f['totalFees'].value && f['paidFees'].value">
+          <div class="fee-calc-item">
+            <span>Due Amount:</span>
+            <strong>₹{{ f['totalFees'].value - f['paidFees'].value }}</strong>
+          </div>
+          <div class="fee-calc-item">
+            <span>Payment Status:</span>
+            <span class="fee-status" [class.paid]="(f['totalFees'].value - f['paidFees'].value) === 0" [class.partial]="(f['totalFees'].value - f['paidFees'].value) > 0 && (f['totalFees'].value - f['paidFees'].value) < f['totalFees'].value" [class.unpaid]="(f['totalFees'].value - f['paidFees'].value) === f['totalFees'].value">
+              {{ (f['totalFees'].value - f['paidFees'].value) === 0 ? 'Paid' : (f['totalFees'].value - f['paidFees'].value) === f['totalFees'].value ? 'Unpaid' : 'Partial' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        <i class="fas fa-times"></i> Cancel
+      </button>
+      <button type="submit" class="btn-submit" [disabled]="isLoading">
+        <i class="fas" [class.fa-spinner]="isLoading" [class.fa-save]="!isLoading" [class.fa-spin]="isLoading"></i>
+        {{ isLoading ? 'Updating...' : 'Update Student' }}
+      </button>
+    </div>
+  </form>
+</div>
